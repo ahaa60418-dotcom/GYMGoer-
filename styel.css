@@ -1,0 +1,52 @@
+:root {
+    --primary: #ff6a00;
+    --secondary: #ee0979;
+    --bg: #0b0b0d;
+    --card-bg: rgba(255, 255, 255, 0.05);
+    --text: #ffffff;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
+body { background: var(--bg); color: var(--text); line-height: 1.6; padding-bottom: 50px; direction: rtl; }
+
+header {
+    text-align: center; padding: 30px 20px;
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    font-size: 28px; font-weight: 900;
+}
+
+.progress-container { position: sticky; top: 0; z-index: 1000; background: #000; width: 100%; height: 8px; }
+#progress-bar { height: 100%; width: 0%; background: linear-gradient(90deg, var(--primary), var(--secondary)); transition: 0.3s; }
+
+.dashboard { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; padding: 20px; max-width: 1200px; margin: 0 auto; }
+
+.card {
+    background: var(--card-bg); backdrop-filter: blur(15px); border: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 30px 15px; border-radius: 20px; text-align: center; transition: 0.3s; cursor: pointer;
+}
+.card:hover { transform: translateY(-8px); border-color: var(--primary); }
+
+.section { display: none; max-width: 850px; margin: 20px auto; padding: 20px; animation: fadeIn 0.4s ease; }
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+.back-btn { color: var(--primary); cursor: pointer; display: block; margin-bottom: 20px; font-weight: bold; }
+
+.day-box { background: rgba(255, 255, 255, 0.03); border-right: 4px solid var(--primary); padding: 15px; border-radius: 10px; margin-bottom: 20px; }
+.day-box h3 { color: var(--primary); margin-bottom: 15px; border-bottom: 1px solid rgba(255,255,255,0.1); }
+
+.exercise-card { background: rgba(255,255,255,0.02); padding: 12px; border-radius: 12px; margin-bottom: 10px; border: 1px solid rgba(255,255,255,0.05); }
+.exercise-item { display: flex; align-items: center; gap: 10px; cursor: pointer; }
+.exercise-item input[type="checkbox"] { width: 20px; height: 20px; accent-color: var(--primary); }
+.ex-img { width: 100%; max-width: 220px; border-radius: 8px; margin-top: 10px; display: block; border: 1px solid rgba(255,255,255,0.1); }
+.completed { opacity: 0.3; filter: grayscale(1); }
+
+#timer-display {
+    position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+    background: var(--primary); color: white; padding: 10px 25px; border-radius: 50px;
+    font-weight: bold; display: none; z-index: 2000;
+}
+
+input { width: 100%; padding: 12px; margin: 8px 0; background: #1a1a1a; border: 1px solid #333; border-radius: 8px; color: white; }
+button { width: 100%; padding: 15px; background: linear-gradient(90deg, var(--primary), var(--secondary)); border: none; border-radius: 8px; color: white; font-weight: bold; cursor: pointer; }
+.result-box { margin-top: 20px; padding: 15px; background: rgba(255,106,0,0.1); border-radius: 12px; border: 1px dashed var(--primary); }

@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Elite Fitness System Ultimate</title>
+    <link rel="stylesheet" href="styel.css">
+</head>
+<body>
+
+<div class="progress-container"><div id="progress-bar"></div></div>
+<header>🔥 Elite Fitness Pro Plus</header>
+<div id="timer-display">وقت الراحة: <span id="seconds">60</span> ثانية</div>
+
+<div class="dashboard" id="dashboard">
+    <div class="card" onclick="showSection('cutting')"><h2>🔥 Cutting Phase</h2><p>تنشيف (5 أيام كاملة)</p></div>
+    <div class="card" onclick="showSection('bulking')"><h2>💪 Bulking Phase</h2><p>تضخيم (5 أيام كاملة)</p></div>
+    <div class="card" onclick="showSection('lab')"><h2>🧪 Smart Lab</h2><p>حاسبة TDEE والسعرات</p></div>
+    <div class="card" onclick="showSection('fatmap')"><h2>🗺️ Fat Map</h2><p>تحليل المناطق والحلول</p></div>
+</div>
+
+<div class="section" id="cutting">
+    <span class="back-btn" onclick="goHome()">⬅ العودة للرئيسية</span>
+    <h2>🔥 جدول التنشيف الكامل (Fat Loss)</h2>
+
+    <div class="day-box">
+        <h3>🟥 اليوم 1 – Push (صدر/كتف/تراي)</h3>
+        <div class="exercise-card">
+            <div class="exercise-item" onclick="startTimer()"><input type="checkbox" onchange="updateProgress()"> <span>بنش برس بار | 3 × 10</span></div>
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRFu7dpCnL0P0gdwZU8dTokRtsFcIF84LDAeyt5rAagGue8UymUEo8Q88E&s=10" class="ex-img">
+        </div>
+        <div class="exercise-card">
+            <div class="exercise-item" onclick="startTimer()"><input type="checkbox" onchange="updateProgress()"> <span>متوازي (Dips) | 3 × 15</span></div>
+            <img src="https://www.docteur-fitness.com/wp-content/uploads/2000/09/position-dips-banc.gif" class="ex-img">
+        </div>
+        <div class="exercise-card">
+            <div class="exercise-item" onclick="startTimer()"><input type="checkbox" onchange="updateProgress()"> <span>تمرين الضغط (Push-ups) | 4 × 20</span></div>
+            <img src="https://fitnessprogramer.com/wp-content/uploads/2021/02/Push-Up.gif" class="ex-img">
+        </div>
+        <div class="exercise-card">
+            <div class="exercise-item" onclick="startTimer()"><input type="checkbox" onchange="updateProgress()"> <span>كتف جانبي دمبل | 3 × 12</span></div>
+            <img src="https://media.tenor.com/-OavRqpxSaEAAAAM/eleva%C3%A7%C3%A3o-lateral.gif" class="ex-img">
+        </div>
+    </div>
+
+    <div class="day-box">
+        <h3>🟦 اليوم 2 – Pull (ظهر/باي)</h3>
+        <div class="exercise-card">
+            <div class="exercise-item" onclick="startTimer()"><input type="checkbox" onchange="updateProgress()"> <span>عقلة (Pull-ups) | 3 × Max</span></div>
+            <img src="https://fitnessprogramer.com/wp-content/uploads/2022/01/jumping-pull-up.gif" class="ex-img">
+        </div>
+        <div class="exercise-card">
+            <div class="exercise-item" onclick="startTimer()"><input type="checkbox" onchange="updateProgress()"> <span>Seated Row | 3 × 12</span></div>
+            <img src="https://fitnessprogramer.com/wp-content/uploads/2021/02/Seated-Cable-Row.gif" class="ex-img">
+        </div>
+        <div class="exercise-card">
+            <div class="exercise-item" onclick="startTimer()"><input type="checkbox" onchange="updateProgress()"> <span>تبادل دمبل باي | 3 × 12</span></div>
+            <img src="https://uploads.disquscdn.com/images/e29119c005f1953750ab3fef658a4336709db647a393483ea63d4191985ecf84.gif" class="ex-img">
+        </div>
+        <div class="exercise-card"><div class="exercise-item" onclick="startTimer()"><input type="checkbox" onchange="updateProgress()"> <span>Face Pulls | 3 × 15</span></div></div>
+    </div>
+
+    <div class="day-box">
+        <h3>🟩 اليوم 3 – راحة نشطة</h3>
+        <p>مشي سريع 30 دقيقة + Plank (3 جولات × 60 ثانية)</p>
+    </div>
+
+    <div class="day-box">
+        <h3>🟫 اليوم 4 – Legs (أرجل)</h3>
+        <div class="exercise-card"><div class="exercise-item" onclick="startTimer()"><input type="checkbox" onchange="updateProgress()"> <span>سكوات بار | 3 × 10</span></div></div>
+        <div class="exercise-card"><div class="exercise-item" onclick="startTimer()"><input type="checkbox" onchange="updateProgress()"> <span>طعن دمبل (Lunges) | 3 × 12</span></div></div>
+        <div class="exercise-card"><div class="exercise-item" onclick="startTimer()"><input type="checkbox" onchange="updateProgress()"> <span>سمانة واقف | 4 × 15</span></div></div>
+    </div>
+
+    <div class="day-box">
+        <h3>🟪 اليوم 5 – Core + HIIT</h3>
+        <div class="exercise-card"><div class="exercise-item" onclick="startTimer()"><input type="checkbox" onchange="updateProgress()"> <span>رفع أرجل (Leg Raises) | 3 × 15</span></div></div>
+        <div class="exercise-card"><div class="exercise-item" onclick="startTimer()"><input type="checkbox" onchange="updateProgress()"> <span>Burpees | 4 × 12</span></div></div>
+        <div class="exercise-card"><div class="exercise-item" onclick="startTimer()"><input type="checkbox" onchange="updateProgress()"> <span>نط حبل | 5 دقائق</span></div></div>
+    </div>
+</div>
+
+<div class="section" id="bulking">
+    <span class="back-btn" onclick="goHome()">⬅ العودة للرئيسية</span>
+    <h2>💪 جدول التضخيم الكامل (Mass Gainer)</h2>
+
+    <div class="day-box">
+        <h3>🟥 اليوم 1 – Push (صدر+تراي)</h3>
+        <div class="exercise-card">
+            <div class="exercise-item" onclick="startTimer()"><input type="checkbox" onchange="updateProgress()"> <span>بنش برس بار | 4 × 8–10</span></div>
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRFu7dpCnL0P0gdwZU8dTokRtsFcIF84LDAeyt5rAagGue8UymUEo8Q88E&s=10" class="ex-img">
+        </div>
+        <div class="exercise-card">
+            <div class="exercise-item" onclick="startTimer()"><input type="checkbox" onchange="updateProgress()"> <span>متوازي (Dips) | 3 × 10</span></div>
+            <img src="https://www.docteur-fitness.com/wp-content/uploads/2000/09/position-dips-banc.gif" class="ex-img">
+        </div>
+        <div class="exercise-card"><div class="exercise-item" onclick="startTimer()"><input type="checkbox" onchange="updateProgress()"> <span>بنش دمبل مائل | 3 × 10</span></div></div>
+        <div class="exercise-card"><div class="exercise-item" onclick="startTimer()"><input type="checkbox" onchange="updateProgress()"> <span>تراي كيبل | 3 × 12</span></div></div>
+    </div>
+
+    <div class="day-box">
+        <h3>🟦 اليوم 2 – Pull (ظهر+باي)</h3>
+        <div class="exercise-card"><div class="exercise-item" onclick="startTimer()"><input type="checkbox" onchange="updateProgress()"> <span>سحب عالي | 4 × 10</span></div></div>
+        <div class="exercise-card">
+            <div class="exercise-item" onclick="startTimer()"><input type="checkbox" onchange="updateProgress()"> <span>Seated Row | 3 × 10</span></div>
+            <img src="https://fitnessprogramer.com/wp-content/uploads/2021/02/Seated-Cable-Row.gif" class="ex-img">
+        </div>
+        <div class="exercise-card"><div class="exercise-item" onclick="startTimer()"><input type="checkbox" onchange="updateProgress()"> <span>باي بار EZ | 3 × 10</span></div></div>
+        <div class="exercise-card">
+            <div class="exercise-item" onclick="startTimer()"><input type="checkbox" onchange="updateProgress()"> <span>باي شاكوش | 3 × 12</span></div>
+            <img src="https://uploads.disquscdn.com/images/e29119c005f1953750ab3fef658a4336709db647a393483ea63d4191985ecf84.gif" class="ex-img">
+        </div>
+    </div>
+
+    <div class="day-box">
+        <h3>🟩 اليوم 3 – Legs (أرجل)</h3>
+        <div class="exercise-card"><div class="exercise-item" onclick="startTimer()"><input type="checkbox" onchange="updateProgress()"> <span>سكوات بار | 4 × 8</span></div></div>
+        <div class="exercise-card"><div class="exercise-item" onclick="startTimer()"><input type="checkbox" onchange="updateProgress()"> <span>Leg Press | 3 × 12</span></div></div>
+        <div class="exercise-card"><div class="exercise-item" onclick="startTimer()"><input type="checkbox" onchange="updateProgress()"> <span>رفرفة أرجل خلفي | 3 × 12</span></div></div>
+    </div>
+
+    <div class="day-box">
+        <h3>🟨 اليوم 4 – Shoulder + Abs</h3>
+        <div class="exercise-card"><div class="exercise-item" onclick="startTimer()"><input type="checkbox" onchange="updateProgress()"> <span>ضغط كتف بار | 4 × 10</span></div></div>
+        <div class="exercise-card">
+            <div class="exercise-item" onclick="startTimer()"><input type="checkbox" onchange="updateProgress()"> <span>رفرفة جانبي | 4 × 12</span></div>
+            <img src="https://media.tenor.com/-OavRqpxSaEAAAAM/eleva%C3%A7%C3%A3o-lateral.gif" class="ex-img">
+        </div>
+        <div class="exercise-card"><div class="exercise-item" onclick="startTimer()"><input type="checkbox" onchange="updateProgress()"> <span>بطن طحن | 3 × 20</span></div></div>
+    </div>
+
+    <div class="day-box">
+        <h3>🟪 اليوم 5 – Upper Recovery</h3>
+        <div class="exercise-card"><div class="exercise-item" onclick="startTimer()"><input type="checkbox" onchange="updateProgress()"> <span>تمريني صدر وظهر وكتف (تجميعي) | 3 × 12</span></div></div>
+    </div>
+</div>
+
+<div class="section" id="lab">
+    <span class="back-btn" onclick="goHome()">⬅ رجوع</span>
+    <h2>🧪 المختبر (حساب السعرات)</h2>
+    <input type="number" id="age" placeholder="العمر">
+    <input type="number" id="h" placeholder="الطول (سم)">
+    <input type="number" id="w" placeholder="الوزن (كجم)">
+    <button onclick="calcTDEE()">تحليل احتياجك</button>
+    <div id="lab-result"></div>
+</div>
+
+<div class="section" id="fatmap">
+    <span class="back-btn" onclick="goHome()">⬅ العودة للرئيسية</span>
+    <h2>🗺️ Fat Map (تحليل الدهون)</h2>
+    <div class="day-box" onclick="showFatAnalysis('belly')"><h3>📍 البطن والخصر</h3><p>اضغط للتحليل..</p></div>
+    <div class="day-box" onclick="showFatAnalysis('lower')"><h3>📍 الأرداف</h3><p>اضغط للتحليل..</p></div>
+    <div class="day-box" onclick="showFatAnalysis('chest')"><h3>📍 الصدر والظهر</h3><p>اضغط للتحليل..</p></div>
+    <div id="fat-analysis-result" class="result-box" style="display:none;"></div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
+
